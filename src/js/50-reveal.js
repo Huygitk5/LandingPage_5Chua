@@ -70,5 +70,25 @@ function setupCounters() {
   nodes.forEach((node) => io.observe(node));
 }
 
+// Số chương: viền rỗng, cuộn tới thì mật dâng từ dưới lên tô đầy;
+// cuộn ngược lên để số lọt xuống dưới mép màn hình thì rút về rỗng.
+// Số trôi ra mép trên (đã đi qua) thì vẫn giữ đầy.
+function setupChapterFill() {
+  if (reducedMotion.matches || !canObserve) return; // giữ nguyên trạng thái tô đầy mặc định
+  const nodes = [...document.querySelectorAll('.chapter-no')];
+  const io = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      const node = entry.target;
+      if (entry.intersectionRatio >= 0.99) node.classList.add('is-filled');
+      else if (entry.boundingClientRect.top > window.innerHeight / 2) node.classList.remove('is-filled');
+    }
+  }, { threshold: [0, 1], rootMargin: '0px 0px -15% 0px' });
+  for (const node of nodes) {
+    node.classList.add('fill');
+    io.observe(node);
+  }
+}
+
 setupReveal();
 setupCounters();
+setupChapterFill();

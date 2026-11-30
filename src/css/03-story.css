@@ -29,7 +29,13 @@
 .chapter-no {
   flex: none; font-family: var(--font-head); font-weight: 700; line-height: 0.85;
   font-size: clamp(3rem, 10vw, 5.25rem); color: transparent; -webkit-text-stroke: 2px var(--honey);
+  /* Ruột chữ là nửa dưới (màu mật) của một dải nền cao gấp đôi, cắt theo hình chữ.
+     Mặc định (không JS / giảm chuyển động) hiện đầy; JS thêm .fill để rỗng rồi dâng đầy khi cuộn tới. */
+  background: linear-gradient(to top, var(--honey) 50%, transparent 50%) 0 100% / 100% 200% no-repeat;
+  -webkit-background-clip: text; background-clip: text;
 }
+.chapter-no.fill { background-position: 0 0; transition: background-position 1.1s cubic-bezier(0.65, 0, 0.35, 1); }
+.chapter-no.fill.is-filled, .js.reveal-fallback .chapter-no.fill { background-position: 0 100%; }
 .chapter-title .eyebrow { margin-bottom: 4px; }
 .chapter-title h2 { margin: 0; }
 .chapter-title .section-sub { margin-top: 8px; }
